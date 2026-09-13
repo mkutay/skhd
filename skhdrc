@@ -2,11 +2,54 @@
 
 # HYPER == SHIFT + CMD + ALT + OPTION
 
-# resize windows
-hyper - u : yabai -m window --resize bottom:0:20
-hyper - i : yabai -m window --resize top:0:-20
-hyper - y : yabai -m window --resize left:-20:0
-hyper - o : yabai -m window --resize right:20:0
+# directional modes
+:: default : sketchybar --trigger skhd_mode MODE=default
+:: focus @ : sketchybar --trigger skhd_mode MODE=focus
+:: swap @ : sketchybar --trigger skhd_mode MODE=swap
+:: warp @ : sketchybar --trigger skhd_mode MODE=warp
+:: resize @ : sketchybar --trigger skhd_mode MODE=resize
+:: placement @ : sketchybar --trigger skhd_mode MODE=insert
+:: open @ : sketchybar --trigger skhd_mode MODE=open
+
+hyper - z ; focus
+hyper - x ; swap
+hyper - c ; warp
+hyper - v ; resize
+hyper - b ; placement # for insert, just named differently since skhd already has an "insert" keyword
+hyper - o ; open
+
+open < m : bash ~/.config/skhd/toggle-music.sh; osascript -e 'tell application "System Events" to key code 53'
+open < escape ; default
+
+focus < left  : yabai -m window --focus west
+focus < down  : yabai -m window --focus south
+focus < up    : yabai -m window --focus north
+focus < right : yabai -m window --focus east
+focus < escape ; default
+
+swap < left  : yabai -m window --swap west
+swap < down  : yabai -m window --swap south
+swap < up    : yabai -m window --swap north
+swap < right : yabai -m window --swap east
+swap < escape ; default
+
+warp < left  : yabai -m window --warp west
+warp < down  : yabai -m window --warp south
+warp < up    : yabai -m window --warp north
+warp < right : yabai -m window --warp east
+warp < escape ; default
+
+resize < left  : yabai -m window --resize left:-10:0
+resize < down  : yabai -m window --resize bottom:0:10
+resize < up    : yabai -m window --resize top:0:-10
+resize < right : yabai -m window --resize right:10:0
+resize < escape ; default
+
+placement < left  : yabai -m window --insert west
+placement < down  : yabai -m window --insert south
+placement < up    : yabai -m window --insert north
+placement < right : yabai -m window --insert east
+placement < escape ; default
 
 # go between spaces, left-right
 hyper - j : yabai -m space --focus prev || yabai -m space --focus last
@@ -33,11 +76,12 @@ hyper - g : yabai -m window --toggle native-fullscreen
 # toggles
 hyper - a : yabai -m window --toggle float
 hyper - s : yabai -m window --toggle sticky
+hyper - d : yabai -m space --layout "$(yabai -m query --spaces --space | jq -r 'if .type == "bsp" then "float" else "bsp" end')"
 
 # restarts
-hyper - n : yabai --restart-service
-hyper - m : brew services restart sketchybar
-hyper - 0x2C : skhd --restart-service
+hyper - 0x2C : yabai --restart-service # ,
+hyper - 0x2E : brew services restart sketchybar # .
+hyper - 0x2F : skhd --restart-service # /
 
 # focus on specific spaces
 hyper - 1 : yabai -m space --focus 1
