@@ -19,6 +19,8 @@ hyper - b ; placement # for insert, just named differently since skhd already ha
 hyper - o ; open
 
 open < m : bash ~/.config/skhd/toggle-music.sh; osascript -e 'tell application "System Events" to key code 53'
+open < o : sh ~/.config/skhd/open-on-space.sh Obsidian 1; osascript -e 'tell application "System Events" to key code 53'
+open < z : sh ~/.config/skhd/open-on-space.sh Zed 3; osascript -e 'tell application "System Events" to key code 53'
 open < escape ; default
 
 focus < left  : yabai -m window --focus west
