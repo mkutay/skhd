@@ -83,6 +83,9 @@ hyper - f3 : yabai --restart-service
 hyper - f4 : brew services restart sketchybar
 hyper - f5 : skhd --restart-service
 
+# copy the latest screenshot as an image
+hyper - i : /bin/zsh ~/.config/skhd/copy-screenshot.sh
+
 # focus on specific spaces
 hyper - 1 : yabai -m space --focus 1
 hyper - 2 : yabai -m space --focus 2
