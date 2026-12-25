@@ -18,6 +18,9 @@ hyper - b ; placement # for insert, just named differently since skhd already ha
 hyper - o ; open
 hyper - n ; move
 
+# toggle the sticky top terminal, or open a new tiled terminal in Open mode
+hyper - return : /bin/zsh ~/.config/skhd/ghostty.sh --toggle
+open < t : skhd -k escape; /bin/zsh ~/.config/skhd/ghostty.sh
 open < f : skhd -k escape; open -a Finder
 open < d : skhd -k escape; open ~/Downloads
 open < s : skhd -k escape; open -a "System Settings"
