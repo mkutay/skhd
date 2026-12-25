@@ -1,6 +1,4 @@
-#!/usr/bin/env sh
-
-# HYPER == SHIFT + CMD + ALT + OPTION
+# HYPER == SHIFT + CMD + CTRL + OPTION
 
 # directional modes
 :: default : sketchybar --trigger skhd_mode MODE=default
@@ -10,6 +8,7 @@
 :: resize @ : sketchybar --trigger skhd_mode MODE=resize
 :: placement @ : sketchybar --trigger skhd_mode MODE=insert
 :: open @ : sketchybar --trigger skhd_mode MODE=open
+:: move @ : sketchybar --trigger skhd_mode MODE=move
 
 hyper - z ; focus
 hyper - x ; swap
@@ -17,11 +16,28 @@ hyper - c ; warp
 hyper - v ; resize
 hyper - b ; placement # for insert, just named differently since skhd already has an "insert" keyword
 hyper - o ; open
+hyper - n ; move
 
-open < m : bash ~/.config/skhd/toggle-music.sh; osascript -e 'tell application "System Events" to key code 53'
-open < o : sh ~/.config/skhd/open-on-space.sh Obsidian 1; osascript -e 'tell application "System Events" to key code 53'
-open < z : sh ~/.config/skhd/open-on-space.sh Zed 3; osascript -e 'tell application "System Events" to key code 53'
+open < f : skhd -k escape; open -a Finder
+open < d : skhd -k escape; open ~/Downloads
+open < s : skhd -k escape; open -a "System Settings"
+open < i : skhd -k escape; /bin/zsh ~/.config/skhd/copy-screenshot.sh --reveal
+open < m : skhd -k escape; bash ~/.config/skhd/toggle-music.sh
+open < o : skhd -k escape; sh ~/.config/skhd/open-on-space.sh Obsidian 1
+open < z : skhd -k escape; sh ~/.config/skhd/open-on-space.sh Zed 3
 open < escape ; default
+
+# move the focused window to a space and follow it
+move < 1 : skhd -k escape; yabai -m window --space 1 --focus
+move < 2 : skhd -k escape; yabai -m window --space 2 --focus
+move < 3 : skhd -k escape; yabai -m window --space 3 --focus
+move < 4 : skhd -k escape; yabai -m window --space 4 --focus
+move < 5 : skhd -k escape; yabai -m window --space 5 --focus
+move < 6 : skhd -k escape; yabai -m window --space 6 --focus
+move < 7 : skhd -k escape; yabai -m window --space 7 --focus
+move < 8 : skhd -k escape; yabai -m window --space 8 --focus
+move < 9 : skhd -k escape; yabai -m window --space 9 --focus
+move < escape ; default
 
 focus < left  : yabai -m window --focus west
 focus < down  : yabai -m window --focus south
@@ -78,6 +94,8 @@ hyper - g : yabai -m window --toggle native-fullscreen
 # toggles
 hyper - a : yabai -m window --toggle float
 hyper - s : yabai -m window --toggle sticky
+hyper - t : yabai -m window --toggle split
+hyper - y : /bin/zsh ~/.config/skhd/toggle-presentation.sh
 hyper - d : yabai -m space --layout "$(yabai -m query --spaces --space | jq -r 'if .type == "bsp" then "float" else "bsp" end')"
 
 # restarts
