@@ -79,9 +79,9 @@ hyper - s : yabai -m window --toggle sticky
 hyper - d : yabai -m space --layout "$(yabai -m query --spaces --space | jq -r 'if .type == "bsp" then "float" else "bsp" end')"
 
 # restarts
-hyper - 0x2C : yabai --restart-service # ,
-hyper - 0x2E : brew services restart sketchybar # .
-hyper - 0x2F : skhd --restart-service # /
+hyper - f3 : yabai --restart-service
+hyper - f4 : brew services restart sketchybar
+hyper - f5 : skhd --restart-service
 
 # focus on specific spaces
 hyper - 1 : yabai -m space --focus 1
