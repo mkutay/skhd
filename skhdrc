@@ -101,6 +101,9 @@ hyper - t : yabai -m window --toggle split
 hyper - y : /bin/zsh ~/.config/skhd/toggle-presentation.sh
 hyper - d : yabai -m space --layout "$(yabai -m query --spaces --space | jq -r 'if .type == "bsp" then "float" else "bsp" end')"
 
+# lock and turn off the displays, preventing idle sleep until unlock
+hyper - q : /usr/bin/caffeinate -i /usr/bin/swift ~/.config/skhd/lock-awake.swift
+
 # restarts
 hyper - f3 : yabai --restart-service
 hyper - f4 : brew services restart sketchybar
